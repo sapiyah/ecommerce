@@ -1,0 +1,388 @@
+:root {
+  --bg-primary: #fff;
+  --bg-surface: var(--bg-primary);
+  --text-primary: #1e1e1e;
+  --text-secondary: #3f3f3f;
+  --text-white: #fff;
+  --bg-image-product: url('/src/assets/bg-pattern.svg');
+
+  /* === WOMEN SECTION === */
+  --women-bg: #fde2ff;
+  --women-color: #720060;
+
+  /* === MEN SECTION === */
+  --men-bg: #d6e6ff;
+  --men-color: #002772;
+
+  /* === UNAVAILABLE PRODUCT ===*/
+  --unavailable-bg: #dcdcdc;
+  --unavailable-bg-image: url('/src/assets/sad-face.png');
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+}
+
+.women-section,
+.men-section,
+.unavailable-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bagian atas*/
+.women-section .top-bg-section {
+  background-color: var(--women-bg);
+  background-image: var(--bg-image-product);
+  padding: 0px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 60vh;
+  position: relative;
+}
+.men-section .top-bg-section {
+  background-color: var(--men-bg);
+  background-image: var(--bg-image-product);
+  padding: 0px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 60vh;
+  position: relative;
+}
+.unavailable-section .top-bg-section {
+  background-color: var(--unavailable-bg);
+  padding: 0px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 60vh;
+  position: relative;
+}
+
+/* Card besar */
+.main-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  padding: 75px 50px;
+  max-width: 1000px;
+  width: 90%;
+  position: relative;
+  top: 125px; /* agar tampak seperti "mengapung" */
+  display: flex;
+  gap: 65px;
+}
+
+/* Product Picture */
+.main-card .product-picture {
+  align-content: center;
+  max-width: 300px;
+}
+
+.main-card .product-preview {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Product Title */
+.women-section .main-card h2 {
+  color: var(--women-color);
+  font-size: 26px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.men-section .main-card h2 {
+  color: var(--men-color);
+  font-size: 26px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* Product Rating */
+.main-card .category-rating {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #00000033;
+}
+
+.main-card .category-rating p {
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.main-card .rating {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+/* Rating Circle */
+.main-card .circles {
+  display: flex;
+  gap: 2px;
+}
+
+.women-section .main-card .circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--women-color);
+  background-color: transparent;
+}
+.women-section .main-card .circle.filled {
+  background-color: var(--women-color);
+}
+
+.men-section .main-card .circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--men-color);
+  background-color: transparent;
+}
+.men-section .main-card .circle.filled {
+  background-color: var(--men-color);
+}
+
+.main-card .product-description {
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 400px;
+  min-height: 225px;
+  border-bottom: 1px solid #00000020;
+}
+
+.women-section .main-card .price {
+  color: var(--women-color);
+  font-size: 28px;
+  font-weight: 600;
+}
+.men-section .main-card .price {
+  color: var(--men-color);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* Button */
+.main-card .action-button {
+  display: flex;
+  gap: 20px;
+}
+
+.main-card .action-button button {
+  width: 40%;
+  max-width: 260px;
+  border-radius: 4px;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.women-section .main-card .action-button .btn-buy-now {
+  background-color: var(--women-color);
+  color: var(--text-white);
+}
+.women-section .main-card .action-button .btn-next-product {
+  background-color: var(--bg-primary);
+  color: var(--women-color);
+  border: 3px solid var(--women-color);
+}
+
+.men-section .main-card .action-button .btn-buy-now {
+  background-color: var(--men-color);
+  color: var(--text-white);
+}
+.men-section .main-card .action-button .btn-next-product {
+  background-color: var(--bg-primary);
+  color: var(--men-color);
+  border: 3px solid var(--men-color);
+}
+
+/* untuk layar max 768px (tablet & HP) */
+@media (max-width: 768px) {
+  .main-card {
+    width: 80%;
+  }
+
+  .main-card h2 {
+    font-size: 18px !important;
+  }
+
+  .main-card .category-rating p {
+    font-size: 10px;
+  }
+
+  .main-card .circle {
+    width: 4px !important;
+    height: 4px !important;
+  }
+
+  .main-card .product-description {
+    font-size: 12px;
+  }
+
+  .main-card .price {
+    font-size: 20px !important;
+  }
+
+  .main-card .action-button button {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+}
+
+/* untuk layar max 480px (mobile) */
+@media (max-width: 480px) {
+  .main-card {
+    flex-direction: column;
+    gap: 45px;
+    top: 10vh;
+  }
+
+  .main-card .product-preview {
+    width: 60%;
+    display: block;
+    margin: auto;
+  }
+
+  .main-card .product-description {
+    min-height: 185px;
+  }
+}
+
+/* Section Unavailable */
+.unavailable-section .main-card {
+  background-image: var(--unavailable-bg-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  min-height: 535px;
+}
+
+.main-card .unavailable-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-card .unavailable-message {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.unavailable-section .main-card .btn-next-product {
+  background-color: var(--bg-primary);
+  border: 3px solid black;
+  width: 465px;
+  border-radius: 4px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* Skeleton loader style */
+.container .skeleton-top-bg-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 60vh;
+  position: relative;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.skeleton-top-bg-section .main-card {
+  background-image: none;
+}
+
+.skeleton-product-preview {
+  width: 300px;
+  height: 400px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.skeleton-product-title {
+  width: 80%;
+  height: 25px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.skeleton-category {
+  width: 30%;
+  height: 15px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.skeleton-rating-number {
+  width: 25px;
+  height: 15px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.skeleton-circles {
+  width: 50px;
+  height: 15px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.skeleton-product-description {
+  min-height: 225px;
+  border-bottom: 1px solid #00000020;
+}
+
+.skeleton-product-description span:nth-child(1) {
+  display: block;
+  width: 100%;
+  height: 15px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.skeleton-product-description span:nth-child(2) {
+  display: block;
+  width: 70%;
+  height: 15px;
+  animation: pulse 2s infinite ease-in-out;
+  margin-top: 5px;
+}
+
+.skeleton-product-description span:nth-child(3) {
+  display: block;
+  width: 85%;
+  height: 15px;
+  animation: pulse 2s infinite ease-in-out;
+  margin-top: 5px;
+}
+
+.skeleton-price {
+  width: 25%;
+  height: 25px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.skeleton-btn {
+  width: 260px;
+  height: 40px;
+  animation: pulse 2s infinite ease-in-out;
+  border: none;
+}
+
+/* Menambahkan animasi skeleton */
+@keyframes pulse {
+  0% {
+    background-color: #94a3b8;
+  }
+  50% {
+    background-color: #cbd5e1;
+  }
+  100% {
+    background-color: #94a3b8;
+  }
+}
